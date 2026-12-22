@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wizarding World V2 | Bright Magical Encyclopaedia</title>
+<style>
+:root{--gold:#ffd84d;--ink:#11102b;--panel:#25194b;--paper:#fff8e8;--muted:#d7d1f3;--blue:#173f9f;--pink:#ff4fd8;--cyan:#38e8ff;--green:#7dff9b;--orange:#ff9b35}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:Georgia,'Times New Roman',serif;line-height:1.65;overflow-x:hidden}
+body:before{content:'✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦';position:fixed;inset:0;pointer-events:none;z-index:-1;color:#d9bb70;opacity:.16;font-size:24px;letter-spacing:2.2em;animation:starDrift 28s linear infinite;white-space:normal}
+@keyframes starDrift{0%{transform:translateY(-20vh)}100%{transform:translateY(110vh)}}
+@keyframes glow{0%,100%{text-shadow:0 0 8px #e5bd6733}50%{text-shadow:0 0 28px #e5bd67aa,0 0 45px #5e83c455}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+h1{animation:glow 4s ease-in-out infinite}
+.hero:after{content:'✦  ✧  ⚡  ✧  ✦';display:block;color:var(--gold);font-size:2rem;letter-spacing:.5em;margin-top:24px;animation:float 5s ease-in-out infinite}
+.card,.character{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover,.character:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 28px #0006}
+.section{animation:reveal .7s ease both}
+
+header{min-height:72vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 20px;background:linear-gradient(180deg,rgba(8,12,20,.25),#10131d 95%),linear-gradient(120deg,#172844,#3b2b4b 55%,#111827)}
+.hero{max-width:900px}.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font:600 .8rem Arial}
+h1{font-size:clamp(2.8rem,8vw,6.5rem);line-height:1.02;margin:18px 0;text-shadow:0 4px 20px #000}h2{font-size:2rem;color:var(--gold);margin-top:0}h3{color:#e9d39d}
+.hero p{font-size:1.2rem;color:#e0d9cc}
+.hero-art{height:110px;position:relative;max-width:300px;margin:10px auto}
+.magic-orb{position:absolute;left:40%;top:10px;width:70px;height:70px;border-radius:50%;border:2px solid #e5bd67;display:grid;place-items:center;color:#fff1b6;font-size:2rem;box-shadow:0 0 25px #e5bd6777,inset 0 0 20px #e5bd6733;animation:float 3s ease-in-out infinite}
+.wand-spark{position:absolute;left:70%;top:5px;color:#fff1b6;font-size:2rem;animation:glow 1.8s infinite}
+.btn{display:inline-block;padding:12px 22px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:3px;margin:10px}
+nav{position:sticky;top:0;background:#0c1019ee;backdrop-filter:blur(8px);z-index:9;border-bottom:1px solid #34394a;display:flex;gap:8px;overflow-x:auto;padding:12px 16px}
+nav a{white-space:nowrap;color:#e7d9b6;text-decoration:none;padding:7px 10px;font:14px Arial}nav a:hover{background:#29354b;border-radius:4px}
+main{max-width:1180px;margin:auto;padding:40px 22px}.section{padding:50px 0;border-bottom:1px solid #34394a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:var(--panel);padding:22px;border:1px solid #34394a;border-radius:8px}.card p,.muted{color:var(--muted)}.tag{display:inline-block;color:#171923;background:var(--gold);font:700 .72rem Arial;padding:4px 8px;border-radius:20px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:.95rem}th,td{text-align:left;padding:12px;border-bottom:1px solid #3b4050}th{color:var(--gold)}.scroll{overflow-x:auto}
+input,select{background:#202738;color:var(--paper);border:1px solid #555d70;padding:12px;border-radius:4px;width:100%;margin:8px 0}
+.character-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.character{background:#202738;border-left:3px solid var(--gold);padding:14px}
+details{background:#202738;padding:14px;margin:10px 0;border-radius:5px}summary{cursor:pointer;color:var(--gold);font-weight:bold}
+footer{text-align:center;padding:40px;color:var(--muted);background:#0b0e15}
+.note{border-left:4px solid #8c9fc5;padding:12px 18px;background:#1b2638;color:#d8dfeb}
+.family{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.family span{padding:10px;background:#26344b;border:1px solid #53627b;border-radius:5px}
+@media(max-width:600px){main{padding:20px 16px}.section{padding:35px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* VERSION 2 — bright, colorful magical makeover */
+body{
+  background:
+    radial-gradient(ellipse at 8% 10%,#5b1b9a55 0,transparent 34%),
+    radial-gradient(ellipse at 92% 20%,#007fbd44 0,transparent 30%),
+    radial-gradient(ellipse at 50% 100%,#9d176b33 0,transparent 38%),
+    linear-gradient(135deg,#100d2c,#1b1240 45%,#091e3d);
+}
+body:before{color:#70f7ff;opacity:.25;text-shadow:0 0 12px #48eaff}
+h1,h2,h3{color:#ffe66d}
+h1{ text-shadow:0 0 12px #ffb42e,0 0 30px #ff4fd888; }
+a{color:#63f2ff}
+nav,.nav,.topnav{background:linear-gradient(90deg,#30145fdd,#123b75dd,#51145bdd);border-bottom:2px solid #ff4fd8;box-shadow:0 8px 30px #05051b88}
+section,.card,.panel,.character,.house-card,.creature-card,.info-card{
+  background:linear-gradient(145deg,#2c1d5de8,#162e59e8)!important;
+  border:1px solid #7c67ff!important;
+  box-shadow:0 8px 24px #08051c88, inset 0 1px 0 #ffffff18;
+}
+.card:hover,.character:hover,.house-card:hover,.creature-card:hover,.info-card:hover{
+  transform:translateY(-5px);
+  border-color:#ff4fd8!important;
+  box-shadow:0 14px 35px #ff4fd833,0 0 18px #38e8ff22;
+}
+button,input,select{background:#271b57;color:#fff8e8;border:1px solid #38e8ff}
+button{background:linear-gradient(90deg,#7138e8,#c02cbd);color:white;font-weight:bold;box-shadow:0 0 18px #a64dff55}
+button:hover{filter:brightness(1.25)}
+.badge,.tag,.pill{background:linear-gradient(90deg,#ff4fd8,#ff9b35);color:#180d35;border-radius:999px;font-weight:bold}
+.hero{background:radial-gradient(ellipse at center,#5224a9aa,#171039dd 65%,transparent);border-bottom:2px solid #38e8ff}
+.hero:after{color:#ffdf4d;text-shadow:0 0 18px #ff4fd8}
+table th{background:linear-gradient(90deg,#5724a5,#164e91);color:#ffe66d}
+table td{background:#241849cc;border-bottom:1px solid #5a4b91}
+blockquote{border-left:4px solid #ff4fd8;background:#2d1c5c;color:#fff4d6}
+hr{border:0;height:2px;background:linear-gradient(90deg,transparent,#38e8ff,#ff4fd8,#ffe66d,transparent)}
+footer{background:linear-gradient(90deg,#25104d,#102c57);color:#d7d1f3}
+::selection{background:#ff4fd8;color:#100d2c}
+@media(prefers-reduced-motion: no-preference){
+  .card,.character,.house-card,.creature-card,.info-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+}
+
+</style>
+</head>
+<body>
+<header id="home"><div class="hero">
+<div class="eyebrow">A fan-made guide to the Wizarding World</div>
+<h1>Harry Potter<br><span style="color:var(--gold)">The Wizarding World</span></h1>
+<p>Stories, people, bloodlines, houses, creatures, secrets and the history of magic—from the Boy Who Lived to the next generation.</p>
+<a class="btn" href="#explore">Explore the Wizarding World</a><a class="btn" href="#timeline">Start with the story</a>
+<p class="muted" style="font-size:.85rem">Unofficial fan reference • Spoilers throughout • Canon, adaptations and fan theories are labelled separately</p>
+</div><div class="hero-art" aria-label="Animated magical illustration">
+<div class="magic-orb">✧</div><div class="wand-spark">⚡</div>
+</div></header>
+<nav>
+<a href="#story">Story</a><a href="#characters">Characters</a><a href="#families">Families & bloodlines</a><a href="#hogwarts">Hogwarts</a><a href="#houses">Houses</a><a href="#subjects">Subjects</a><a href="#ministry">Ministry</a><a href="#war">The wars</a><a href="#creatures">Creatures</a><a href="#secrets">Secrets & theories</a><a href="#after">After the war</a><a href="#films">Films & spin-offs</a><a href="#legacy">Hogwarts Legacy</a><a href="#facts">Facts</a>
+</nav>
+<main id="explore">
+<section class="section" id="story"><h2>The complete story, at a glance</h2><p>The central saga follows Harry Potter, an orphan who discovers he is a wizard and attends Hogwarts School of Witchcraft and Wizardry. He learns that the dark wizard Lord Voldemort murdered his parents while trying to kill him as a baby—and that a mysterious bond links them.</p>
+<div class="grid">
+<div class="card"><span class="tag">Book / Film 1</span><h3>Philosopher’s Stone</h3><p>Harry meets Ron Weasley and Hermione Granger, discovers Hogwarts, and helps stop Voldemort from obtaining the Stone that can restore life.</p></div>
+<div class="card"><span class="tag">Book / Film 2</span><h3>Chamber of Secrets</h3><p>Students are petrified as an ancient chamber opens. Harry discovers a memory of young Tom Riddle and confronts a basilisk and a fragment of Voldemort’s soul.</p></div>
+<div class="card"><span class="tag">Book / Film 3</span><h3>Prisoner of Azkaban</h3><p>Sirius Black escapes prison. Harry learns about his parents’ friends, the Marauders, and discovers Sirius is his godfather—not their betrayer.</p></div>
+<div class="card"><span class="tag">Book / Film 4</span><h3>Goblet of Fire</h3><p>The Triwizard Tournament becomes a trap. Voldemort returns to a body, kills Cedric Diggory, and begins the Second Wizarding War openly.</p></div>
+<div class="card"><span class="tag">Book / Film 5</span><h3>Order of the Phoenix</h3><p>The Ministry denies Voldemort’s return. Harry forms Dumbledore’s Army, learns more about the prophecy, and loses Sirius during a battle at the Department of Mysteries.</p></div>
+<div class="card"><span class="tag">Book / Film 6</span><h3>Half-Blood Prince</h3><p>Harry and Dumbledore investigate Voldemort’s past and Horcruxes. Draco is pressured into a murder plot, and Snape kills Dumbledore as part of a secret plan.</p></div>
+<div class="card"><span class="tag">Book / Films 7–8</span><h3>Deathly Hallows</h3><p>Harry, Ron and Hermione hunt Horcruxes while the regime takes over the Ministry. The Battle of Hogwarts ends Voldemort’s reign, after Harry accepts sacrifice and faces death.</p></div>
+</div>
+<div class="note"><b>Core prophecy:</b> A child born as July ends, to parents who thrice defied Voldemort, would have the power to defeat him. Voldemort marked Harry as his equal; his own choice helped make the prophecy come true.</div></section>
+<section class="section" id="characters"><h2>Characters & relationships</h2><input id="charSearch" placeholder="Search characters, roles or connections…"><div class="character-list" id="charList">
+<div class="character" data-search="Harry Potter hero James Lily son Ginny Ron Hermione"><b>Harry Potter</b><p>The Boy Who Lived; son of James and Lily; godson of Sirius; husband of Ginny; father of James, Albus and Lily.</p></div>
+<div class="character" data-search="Hermione Granger friend Ron wife Rose Hugo muggleborn"><b>Hermione Granger</b><p>Harry’s brilliant friend; Muggle-born witch; marries Ron and has Rose and Hugo.</p></div>
+<div class="character" data-search="Ron Weasley friend Arthur Molly Ginny Fred George Percy Bill Charlie Hermione"><b>Ron Weasley</b><p>Harry’s best friend; youngest son in the Weasley family; marries Hermione.</p></div>
+<div class="character" data-search="Albus Dumbledore headmaster Grindelwald brother Ariana"><b>Albus Dumbledore</b><p>Hogwarts headmaster; defeated Grindelwald; guided Harry against Voldemort; complicated past involving his family.</p></div>
+<div class="character" data-search="Lord Voldemort Tom Riddle villain Merope Gaunt"><b>Lord Voldemort / Tom Riddle</b><p>Dark wizard, descendant of the Gaunts; created Horcruxes and sought immortality.</p></div>
+<div class="character" data-search="Severus Snape teacher Lily James Harry spy"><b>Severus Snape</b><p>Potions master and double agent; loved Lily Evans and protected Harry while serving Dumbledore’s plan.</p></div>
+<div class="character" data-search="Draco Malfoy Lucius Narcissa son rival"><b>Draco Malfoy</b><p>Harry’s school rival; son of Lucius and Narcissa; forced into dangerous tasks during the war.</p></div>
+<div class="character" data-search="Neville Longbottom Alice Frank prophecy friend"><b>Neville Longbottom</b><p>Raised by his grandmother after his parents were tortured; brave resistance member and key fighter at Hogwarts.</p></div>
+<div class="character" data-search="Luna Lovegood friend Ravenclaw"><b>Luna Lovegood</b><p>Kind, unconventional Ravenclaw; joins Dumbledore’s Army and fights in the final battle.</p></div>
+<div class="character" data-search="Sirius Black godfather James Lily Remus"><b>Sirius Black</b><p>Harry’s godfather; James Potter’s closest friend; wrongly imprisoned for betraying the Potters.</p></div>
+<div class="character" data-search="Remus Lupin werewolf Tonks Teddy"><b>Remus Lupin</b><p>Marauder, werewolf, teacher and Order member; marries Nymphadora Tonks; father of Teddy.</p></div>
+<div class="character" data-search="Bellatrix Lestrange villain Rodolphus"><b>Bellatrix Lestrange</b><p>Fanatically loyal Death Eater; member of the Black family; killed Sirius and was defeated by Molly Weasley.</p></div>
+<div class="character" data-search="Minerva McGonagall headmistress teacher Gryffindor"><b>Minerva McGonagall</b><p>Transfiguration professor, Deputy Headmistress and later Hogwarts headmistress.</p></div>
+<div class="character" data-search="Rubeus Hagrid keeper grounds gamekeeper"><b>Rubeus Hagrid</b><p>Hogwarts gamekeeper and Care of Magical Creatures teacher; trusted friend of Harry.</p></div>
+<div class="character" data-search="Molly Weasley mother Arthur Ginny Ron Fred George Percy Bill Charlie"><b>Molly Weasley</b><p>Warm, fierce mother of the Weasley children; Order member; defeated Bellatrix in battle.</p></div>
+<div class="character" data-search="Kingsley Shacklebolt auror minister"><b>Kingsley Shacklebolt</b><p>Auror and Order member; became Minister for Magic after Voldemort’s defeat.</p></div>
+</div><p class="muted">Search the cards above to quickly find names or relationship keywords.</p></section>
+<section class="section" id="families"><h2>Families, ancestry & blood status</h2><p>Wizarding genealogies often overlap through marriage, especially among old pure-blood families. The “Sacred Twenty-Eight” is a controversial in-universe directory of families believed by its compiler to be pure-blood; it is not a list of every magical family.</p>
+<h3>The Sacred Twenty-Eight (as named in Wizarding World lore)</h3><div class="grid">
+<div class="card"><b>Black</b><p>Sirius, Regulus, Bellatrix, Narcissa and Andromeda’s birth family; connected to Malfoy, Lestrange, Tonks and Weasley lines.</p></div>
+<div class="card"><b>Malfoy</b><p>Lucius + Narcissa (Black); parents of Draco; later connected to the Potter family through Scorpius and Albus.</p></div>
+<div class="card"><b>Weasley</b><p>Arthur + Molly Prewett; parents of Bill, Charlie, Percy, Fred, George, Ron and Ginny.</p></div>
+<div class="card"><b>Potter</b><p>James Potter + Lily Evans; parents of Harry. The Potter line is old, though Lily was Muggle-born.</p></div>
+<div class="card"><b>Longbottom</b><p>Frank + Alice; parents of Neville. Both were respected Aurors and tortured by Death Eaters.</p></div>
+<div class="card"><b>Lestrange</b><p>Rodolphus and Bellatrix; notorious Death Eater family, linked to the Blacks.</p></div>
+<div class="card"><b>Gaunt</b><p>Marvolo, Morfin and Merope; impoverished descendants of Salazar Slytherin. Merope was Tom Riddle’s mother.</p></div>
+<div class="card"><b>Prewett</b><p>Molly Weasley’s birth family; her brothers Fabian and Gideon died fighting Death Eaters.</p></div>
+<div class="card"><b>Other listed families</b><p>Abbott, Avery, Bulstrode, Burke, Carrow, Crouch, Fawley, Flint, Greengrass, Hufflepuff, Macmillan, Nott, Ollivander, Parkinson,佩, Rosier, Rowle, Selwyn, Shacklebolt, Slughorn, Travers, Yaxley and others in the directory.</p></div>
+</div>
+<h3>Simple family connection map</h3><div class="family"><span>James Potter</span><span>＋ Lily Evans</span><span>→ Harry Potter</span><span>＋ Ginny Weasley</span><span>→ James • Albus • Lily</span></div><br><div class="family"><span>Arthur Weasley</span><span>＋ Molly Prewett</span><span>→ Bill • Charlie • Percy • Fred • George • Ron • Ginny</span></div><br><div class="family"><span>Lucius Malfoy</span><span>＋ Narcissa Black</span><span>→ Draco</span><span>→ Scorpius (next generation)</span></div><br><div class="family"><span>Frank Longbottom</span><span>＋ Alice Longbottom</span><span>→ Neville</span></div>
+<h3>Blood-status vocabulary</h3><div class="grid"><div class="card"><b>Pure-blood</b><p>A witch or wizard whose family is considered entirely magical by bloodline tradition. “Pure” is a social label, not a measure of ability.</p></div><div class="card"><b>Half-blood</b><p>Has both magical and Muggle ancestry. Harry and Voldemort are both half-blood.</p></div><div class="card"><b>Muggle-born</b><p>A witch or wizard born to non-magical parents, such as Hermione.</p></div><div class="card"><b>Squib</b><p>Born into a magical family but has little or no magical ability, such as Argus Filch.</p></div><div class="card"><b>Muggle</b><p>A person without magical ability who is not part of the wizarding community.</p></div><div class="card"><b>“Half-born”</b><p>Not a standard canonical category; people usually mean half-blood or Muggle-born.</p></div></div>
+<p class="note">Family-tree details vary between the novels, films, author material and fan-created charts. This is a starter overview, not a complete 44-family genealogy.</p></section>
+<section class="section" id="hogwarts"><h2>Hogwarts School of Witchcraft and Wizardry</h2><p>Hogwarts is a hidden Scottish castle protected by enchantments, wards, secret passages and magical defenses. Its founders were Godric Gryffindor, Helga Hufflepuff, Rowena Ravenclaw and Salazar Slytherin.</p><div class="grid">
+<div class="card"><h3>Founders</h3><p><b>Godric Gryffindor</b> valued courage. <b>Helga Hufflepuff</b> valued fairness and hard work. <b>Rowena Ravenclaw</b> valued wit and learning. <b>Salazar Slytherin</b> prized ambition and originally wanted students of pure magical ancestry.</p></div>
+<div class="card"><h3>Castle & grounds</h3><p>Great Hall, moving staircases, common rooms, classrooms, library, kitchens, hospital wing, Astronomy Tower, Room of Requirement, Forbidden Forest, lake, Quidditch pitch and Hagrid’s hut.</p></div>
+<div class="card"><h3>Secret places</h3><p>Room of Requirement; Chamber of Secrets; secret passages; Marauders’ Map routes; hidden rooms and enchanted objects. The castle’s layout shifts and many areas are concealed by magic.</p></div>
+<div class="card"><h3>Protection</h3><p>Anti-Apparition enchantments, concealment, protective charms, guardian magic, staff vigilance and defensive spells. Protection changes over time and can be breached by powerful magic or betrayal.</p></div>
+</div></section>
+<section class="section" id="houses"><h2>The four Hogwarts houses</h2><div class="grid">
+<div class="card"><h3>Gryffindor</h3><p><b>Founder:</b> Godric Gryffindor<br><b>Traits:</b> courage, nerve, determination<br><b>Ghost:</b> Nearly Headless Nick<br><b>Known members:</b> Harry, Hermione, Ron, Dumbledore, McGonagall</p></div>
+<div class="card"><h3>Hufflepuff</h3><p><b>Founder:</b> Helga Hufflepuff<br><b>Traits:</b> loyalty, patience, fairness, hard work<br><b>Ghost:</b> Fat Friar<br><b>Known members:</b> Cedric Diggory, Nymphadora Tonks</p></div>
+<div class="card"><h3>Ravenclaw</h3><p><b>Founder:</b> Rowena Ravenclaw<br><b>Traits:</b> wit, wisdom, learning, creativity<br><b>Ghost:</b> Grey Lady<br><b>Known members:</b> Luna Lovegood, Cho Chang, Filius Flitwick</p></div>
+<div class="card"><h3>Slytherin</h3><p><b>Founder:</b> Salazar Slytherin<br><b>Traits:</b> ambition, resourcefulness, leadership, cunning<br><b>Ghost:</b> Bloody Baron<br><b>Known members:</b> Draco Malfoy, Severus Snape, Tom Riddle</p></div>
+</div><p>House identity is not destiny: characters can make choices that challenge stereotypes.</p></section>
+<section class="section" id="subjects"><h2>Subjects, teachers & school life</h2><div class="scroll"><table><tr><th>Subject</th><th>Teacher / notable instructor</th><th>What students learn</th></tr>
+<tr><td>Transfiguration</td><td>Minerva McGonagall</td><td>Changing an object or creature’s form</td></tr><tr><td>Charms</td><td>Filius Flitwick</td><td>Practical enchantments and spells</td></tr><tr><td>Potions</td><td>Severus Snape; Horace Slughorn</td><td>Brewing magical mixtures</td></tr><tr><td>Herbology</td><td>Pomona Sprout</td><td>Magical plants and their uses</td></tr><tr><td>Defence Against the Dark Arts</td><td>Quirrell, Lockhart, Lupin, Moody (impostor), Umbridge, Snape, Amycus Carrow</td><td>Defending against dark magic and creatures</td></tr><tr><td>History of Magic</td><td>Cuthbert Binns</td><td>Wizarding history</td></tr><tr><td>Astronomy</td><td>Professor Sinistra</td><td>Stars and celestial observation</td></tr><tr><td>Flying</td><td>Madam Hooch</td><td>Broom control and flight basics</td></tr><tr><td>Divination</td><td>Sybill Trelawney; Firenze</td><td>Prophecy, symbols and forms of prediction</td></tr><tr><td>Care of Magical Creatures</td><td>Hagrid; Professor Grubbly-Plank</td><td>Magical animal care</td></tr><tr><td>Ancient Runes / Arithmancy / Muggle Studies</td><td>Elective instructors</td><td>Runic language, magical numerology, Muggle life</td></tr></table></div><p>Students take OWLs and later NEWTs, pursue electives, join clubs, play Quidditch and attend Hogsmeade weekends when permitted.</p></section>
+<section class="section" id="ministry"><h2>The Ministry of Magic</h2><p>The Ministry governs wizarding Britain, enforces magical law and maintains secrecy from Muggles. Its departments include Magical Law Enforcement, Mysteries, International Magical Cooperation, Magical Transportation, Magical Accidents and Catastrophes, and Regulation and Control of Magical Creatures.</p><div class="grid"><div class="card"><h3>Law & order</h3><p>Aurors investigate dark magic; the Wizengamot serves as a court and legislative body; Azkaban is the wizarding prison.</p></div><div class="card"><h3>Department of Mysteries</h3><p>Studies mysteries such as Time, Death, Love, Prophecy and the brain; its prophecy room becomes central to Harry’s fifth year.</p></div><div class="card"><h3>Ministerial changes</h3><p>Fudge denies Voldemort’s return; Scrimgeour leads during the war; Voldemort’s regime controls the Ministry; Kingsley Shacklebolt leads after the battle.</p></div></div></section>
+<section class="section" id="war"><h2>The two sides & the Wizarding Wars</h2><div class="grid"><div class="card"><h3>Order of the Phoenix / resistance</h3><p>Dumbledore, Harry, Hermione, Ron, the Weasleys, Sirius, Lupin, Tonks, Kingsley, Moody, McGonagall, Neville, Luna and many others oppose Voldemort and defend people targeted by his regime.</p></div><div class="card"><h3>Voldemort & Death Eaters</h3><p>Voldemort, Bellatrix, Lucius, Wormtail, the Carrows, Fenrir Greyback and other followers use fear, murder, blood supremacy and control to dominate magical society.</p></div></div>
+<h3>How the conflict began</h3><p>Voldemort’s rise grew from his obsession with immortality, power and blood purity. He recruited followers, terrorized communities and targeted the Potters after hearing part of a prophecy. Lily’s sacrificial protection saved Harry, causing Voldemort’s curse to rebound. Years later, his return triggered the Second Wizarding War.</p>
+<h3>Turning points</h3><ul><li>The prophecy and attack on the Potters</li><li>Voldemort’s return at the graveyard</li><li>The Ministry’s denial and the formation of Dumbledore’s Army</li><li>Dumbledore’s death and the takeover of the Ministry</li><li>Horcrux hunt, Battle of the Seven Potters and the Battle of Hogwarts</li><li>Voldemort’s defeat and rebuilding of wizarding society</li></ul></section>
+<section class="section" id="creatures"><h2>Magical creatures & beings</h2><div class="grid">
+<div class="card"><h3>Hippogriff</h3><p>Part eagle, part horse; demands respectful approach. Buckbeak becomes a symbol of Hagrid’s care and Harry’s rescue mission.</p></div><div class="card"><h3>House-elf</h3><p>Magical servant beings; freedom and dignity are explored through Dobby, Winky and Hermione’s activism.</p></div><div class="card"><h3>Phoenix</h3><p>Rare bird with healing tears, rebirth from ashes and powerful loyalty; Fawkes helps Harry and Dumbledore.</p></div><div class="card"><h3>Thestral</h3><p>Winged skeletal horses visible to those who have understood death through witnessing it.</p></div><div class="card"><h3>Basilisk</h3><p>Giant serpent whose direct gaze is deadly; its eyes petrify when seen indirectly.</p></div><div class="card"><h3>Dragon</h3><p>Powerful fire-breathing magical reptiles; varieties include Hungarian Horntail, Norwegian Ridgeback and Chinese Fireball.</p></div><div class="card"><h3>Centaur</h3><p>Intelligent forest-dwelling beings skilled in astronomy and divination; Firenze teaches at Hogwarts.</p></div><div class="card"><h3>Werewolf</h3><p>A person transformed by a bite and lunar cycle; Remus Lupin’s story highlights stigma and prejudice.</p></div><div class="card"><h3>Fantastic Beasts</h3><p>Niffler, Bowtruckle, Occamy, Thunderbird, Demiguise, Erumpent, Graphorn, Mooncalf and many more appear in the wider Wizarding World.</p></div></div><p class="muted">Creature origins and reproduction are not explained for every species in canon; magical life cycles differ, and some beings are intelligent peoples rather than “creatures.”</p></section>
+<section class="section" id="secrets"><h2>Secrets, mysteries & fan theories</h2>
+<details><summary>Horcruxes: Voldemort’s secret to survival</summary><p>A Horcrux stores a fragment of a person’s soul after murder and a dark ritual. Voldemort made several, damaging his humanity. Harry becomes an unintended soul vessel, not a deliberately made Horcrux.</p></details>
+<details><summary>The Deathly Hallows</summary><p>The Elder Wand, Resurrection Stone and Invisibility Cloak form a legendary trio. Harry’s choice to accept death, rather than dominate it, is central to the story’s meaning.</p></details>
+<details><summary>The Marauders</summary><p>James Potter (Prongs), Sirius Black (Padfoot), Remus Lupin (Moony) and Peter Pettigrew (Wormtail) created the Marauder’s Map and learned to become Animagi to support Remus.</p></details>
+<details><summary>Snape’s double life</summary><p>Snape’s allegiance, remorse over Lily’s death and role in Dumbledore’s plan are revealed gradually. His story remains morally complex rather than simply heroic or villainous.</p></details>
+<details><summary>Fan theory: Dumbledore planned every detail?</summary><p>Fans debate how much Dumbledore foresaw. Canon shows extensive planning but also uncertainty, mistakes and emotional blind spots; “he controlled everything” is not established fact.</p></details>
+<details><summary>Fan theory: Harry is a master of death</summary><p>Fans interpret Harry’s survival and possession of the Hallows as symbolic mastery. The books suggest he becomes “master” by accepting death, not by gaining invulnerability.</p></details>
+<details><summary>Fan theory: time-turners could fix everything</summary><p>The time-turner plot follows a closed-loop model in Prisoner of Azkaban. Later stories and adaptations add different time-travel rules; fans debate continuity, but time travel is not a simple universal undo button.</p></details>
+<p class="note">“Author-approved” is not the same as canon in the seven novels. The site should label facts from books, films, official Wizarding World articles, later stage material, games and fan theories separately. No fan theory is listed as accepted by J.K. Rowling without a reliable direct source.</p></section>
+<section class="section" id="after"><h2>After the Battle of Hogwarts</h2><div class="grid">
+<div class="card"><h3>Harry Potter</h3><p>Becomes an Auror and later leads the Auror Office; marries Ginny and raises three children.</p></div><div class="card"><h3>Hermione Granger</h3><p>Works in magical government reform, advances protections for magical beings, and later becomes Minister for Magic in published later canon.</p></div><div class="card"><h3>Ron Weasley</h3><p>Works as an Auror with Harry, then joins George in running Weasleys’ Wizard Wheezes.</p></div><div class="card"><h3>George Weasley</h3><p>Continues the joke shop after Fred’s death; his loss remains a lasting part of the family’s story.</p></div><div class="card"><h3>Ginny Weasley</h3><p>Becomes a professional Quidditch player, later sports writer, and raises a family with Harry.</p></div><div class="card"><h3>Neville Longbottom</h3><p>Becomes a Herbology professor at Hogwarts and marries Hannah Abbott in later canon.</p></div><div class="card"><h3>Draco Malfoy</h3><p>Raises Scorpius with Astoria Greengrass; later material shows a more complicated, less supremacist outlook.</p></div><div class="card"><h3>Teddy Lupin</h3><p>Remus and Tonks’ son; raised by family and godfather Harry, and connected to the next generation.</p></div></div></section>
+<section class="section" id="films"><h2>Films, Fantastic Beasts & the wider world</h2><h3>Harry Potter film series</h3><p>Eight films adapt the seven novels: Philosopher’s Stone, Chamber of Secrets, Prisoner of Azkaban, Goblet of Fire, Order of the Phoenix, Half-Blood Prince, and Deathly Hallows Parts 1 and 2. Film choices and omitted details differ from the books.</p><h3>Fantastic Beasts films</h3><div class="grid"><div class="card"><b>Fantastic Beasts and Where to Find Them</b><p>Newt Scamander arrives in 1920s New York with magical creatures loose; the story introduces the Obscurial and Grindelwald’s hidden identity.</p></div><div class="card"><b>The Crimes of Grindelwald</b><p>Grindelwald gathers followers; Newt, Dumbledore and allies confront the growing threat and complicated family revelations.</p></div><div class="card"><b>The Secrets of Dumbledore</b><p>Dumbledore’s team works to stop Grindelwald’s rise, exploring the blood pact, Credence and the political future of magical society.</p></div></div><h3>Other magical schools</h3><p><b>Beauxbatons</b> (France) and <b>Durmstrang</b> (northern Europe) attend the Triwizard Tournament. <b>Ilvermorny</b> is a North American school; <b>Mahoutokoro</b> is in Japan; <b>Castelobruxo</b> is in Brazil; <b>Uagadou</b> is in Africa. The world contains more schools and regional traditions than the British story explores.</p></section>
+<section class="section" id="legacy"><h2>Hogwarts Legacy</h2><p><i>Hogwarts Legacy</i> is a separate action role-playing game set in the late 1800s, long before Harry’s school years. The player is a fifth-year student with a rare connection to ancient magic, explores Hogwarts and the surrounding world, attends lessons, learns spells and faces a goblin rebellion and dark wizard threats.</p><div class="grid"><div class="card"><h3>Student companions</h3><p>Includes Sebastian Sallow, Ominis Gaunt, Poppy Sweeting and Natsai Onai, each with their own quests and backgrounds.</p></div><div class="card"><h3>World exploration</h3><p>Hogwarts, Hogsmeade, the Highlands, hidden chambers, magical beasts, puzzles, broom flight and the Room of Requirement.</p></div><div class="card"><h3>Canon note</h3><p>The game is an official Wizarding World story but is not part of Harry’s original seven-book plot. Game events and player choices are distinct from novel canon.</p></div></div></section>
+<section class="section" id="facts"><h2>Fun, fascinating & lesser-known facts</h2><ul><li>Harry speaks Parseltongue because Voldemort’s soul fragment in him passes on that ability.</li><li>The Sorting Hat contains the founders’ contributions and can consider a student’s choice.</li><li>Hogwarts ghosts are magical remnants of witches and wizards who chose a ghostly existence.</li><li>Patronuses can change after profound emotional experiences; Snape’s doe reflects his enduring love for Lily.</li><li>Wand allegiance can change through defeat or disarming, not only through killing.</li><li>House-elves can use magic in ways that bypass some wizard-made restrictions.</li><li>Voldemort’s body is restored through a ritual involving his father’s bone, a servant’s flesh and an enemy’s blood.</li><li>Harry’s invisibility cloak is a true Hallow and does not wear out like ordinary cloaks.</li><li>Hogwarts’ moving staircases, enchanted ceiling and portraits make the castle almost a character of its own.</li><li>Many “secret facts” online are fan inventions or film-only details; check the source label before treating them as canon.</li></ul></section>
+<section class="section"><h2>Explore by topic</h2><p>Use the menu to navigate. This is a designed starter encyclopaedia that can be expanded into separate pages for every character, all 28 family entries, a 44-family extended genealogy, full book-by-book chapter timeline, individual creature profiles, spell directory, complete Hogwarts room guide and illustrated character gallery.</p><p class="note"><b>Copyright note:</b> This is an unofficial fan-made guide. It uses original summaries and text, not copied passages from the books or films. Character and movie still images are not embedded here; add licensed, public-domain or appropriately sourced images before publishing.</p></section>
+<div class="section" id="picture-gallery"><h2>Magical picture gallery</h2>
+<p class="muted">Stylized fantasy artwork panels—no official movie stills. Hover or tap to enjoy the glowing effects.</p>
+<div class="grid">
+<div class="card" style="text-align:center;background:linear-gradient(145deg,#263b5d,#10131d)"><div style="font-size:5rem;animation:float 4s infinite">🏰</div><h3>Enchanted Castle</h3><p>Hogwarts beneath a moonlit sky</p></div>
+<div class="card" style="text-align:center;background:linear-gradient(145deg,#47345e,#10131d)"><div style="font-size:5rem;animation:glow 3s infinite">🪄</div><h3>Spell & Wand</h3><p>A little magical sparkle</p></div>
+<div class="card" style="text-align:center;background:linear-gradient(145deg,#214d49,#10131d)"><div style="font-size:5rem;animation:float 3.5s infinite">🐉</div><h3>Magical Creatures</h3><p>Creatures of a mysterious world</p></div>
+<div class="card" style="text-align:center;background:linear-gradient(145deg,#563b25,#10131d)"><div style="font-size:5rem;animation:glow 4s infinite">🦉</div><h3>Owl Post</h3><p>Letters arrive by magic</p></div>
+</div></div></main>
+<footer><b>The Wizarding World Encyclopaedia</b><br>Unofficial fan project • Not affiliated with J.K. Rowling, Warner Bros. or the rights holders.<br>Made with magic, curiosity and a love of stories.</footer>
+<script>
+const search=document.getElementById('charSearch');
+search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('#charList .character').forEach(el=>{el.style.display=el.dataset.search.toLowerCase().includes(q)||el.textContent.toLowerCase().includes(q)?'block':'none'})});
+</script>
+</body></html>
